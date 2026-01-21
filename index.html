@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>전략 게임 - Strategy Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 게임 설정 화면 -->
+        <div id="setupScreen" class="screen">
+            <h1>전략 게임</h1>
+            <div class="setup-panel">
+                <h2>플레이어 수 선택</h2>
+                <div class="player-select">
+                    <button class="player-count-btn active" data-players="2">2인</button>
+                    <button class="player-count-btn" data-players="3">3인</button>
+                </div>
+                <button id="startGameBtn" class="btn-primary">게임 시작</button>
+            </div>
+        </div>
+
+        <!-- 게임 화면 -->
+        <div id="gameScreen" class="screen hidden">
+            <!-- 상단 정보 패널 -->
+            <div class="top-panel">
+                <div class="player-info">
+                    <div class="current-player">
+                        <span>현재 턴: </span>
+                        <span id="currentPlayerName"></span>
+                    </div>
+                    <div class="turn-counter">
+                        턴: <span id="turnNumber">1</span>
+                    </div>
+                </div>
+                <div class="resources">
+                    <div class="resource">
+                        <span class="resource-icon">🌾</span>
+                        <span>식량: </span>
+                        <span id="foodCount">100</span>
+                    </div>
+                    <div class="resource">
+                        <span class="resource-icon">⛏️</span>
+                        <span>광물: </span>
+                        <span id="mineralCount">50</span>
+                    </div>
+                    <div class="resource">
+                        <span class="resource-icon">👥</span>
+                        <span>병사: </span>
+                        <span id="soldierCount">0</span>
+                    </div>
+                </div>
+                <button id="endTurnBtn" class="btn-primary">턴 종료</button>
+            </div>
+
+            <!-- 게임 보드와 사이드 패널 -->
+            <div class="game-container">
+                <!-- 맵 영역 -->
+                <div class="map-container">
+                    <canvas id="gameCanvas"></canvas>
+                </div>
+
+                <!-- 사이드 패널 -->
+                <div class="side-panel">
+                    <div class="panel-section">
+                        <h3>선택된 타일</h3>
+                        <div id="tileInfo">
+                            <p>타일을 클릭하세요</p>
+                        </div>
+                    </div>
+
+                    <div class="panel-section">
+                        <h3>행동</h3>
+                        <div id="actionButtons">
+                            <button class="action-btn" id="buildBaseBtn" disabled>
+                                🏰 기지 건설 (식량: 50, 광물: 30)
+                            </button>
+                            <button class="action-btn" id="buildFarmBtn" disabled>
+                                🌾 농장 건설 (식량: 30, 광물: 20)
+                            </button>
+                            <button class="action-btn" id="buildMineBtn" disabled>
+                                ⛏️ 광산 건설 (식량: 30, 광물: 20)
+                            </button>
+                            <button class="action-btn" id="buildBarracksBtn" disabled>
+                                🏯 병영 건설 (식량: 40, 광물: 40)
+                            </button>
+                            <button class="action-btn" id="recruitSoldierBtn" disabled>
+                                ⚔️ 병사 모집 (식량: 20, 광물: 10)
+                            </button>
+                            <button class="action-btn" id="attackBtn" disabled>
+                                ⚔️ 공격 / 점령
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="panel-section">
+                        <h3>게임 정보</h3>
+                        <div class="info-text">
+                            <p><strong>조작법:</strong></p>
+                            <p>- 타일 클릭: 선택/이동</p>
+                            <p>- 건물 건설로 자원 생산</p>
+                            <p>- 병사로 영토 확장</p>
+                            <p><strong>승리 조건:</strong></p>
+                            <p>모든 적 제거 또는<br>맵의 50% 점령</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
